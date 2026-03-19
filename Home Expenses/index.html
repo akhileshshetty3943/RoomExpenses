@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Add Member</h2>
+<form method="POST" action="/add_member">
+    <input type="text" name="name" placeholder="Enter name" required>
+    <button type="submit">Add</button>
+</form>
+<h2>Add Expense</h2>
+<form method="POST" action="/add_expense">
+    
+    <select name="member_id">
+        {% for m in members %}
+        <option value="{{ m[0] }}">{{ m[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="text" name="item" placeholder="Item (Vegetables)" required>
+    <input type="number" name="amount" placeholder="Amount" required>
+    <input type="date" name="date" required>
+
+    <button type="submit">Add Expense</button>
+</form>
+<h2>All Expenses</h2>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Item</th>
+        <th>Amount</th>
+        <th>Date</th>
+    </tr>
+
+    {% for e in expenses %}
+    <tr>
+        <td>{{ e[5] }}</td>
+        <td>{{ e[2] }}</td>
+        <td>{{ e[3] }}</td>
+        <td>{{ e[4] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<h2>Totals</h2>
+<ul>
+{% for t in totals %}
+    <li>{{ t[0] }} → ₹{{ t[1] }}</li>
+{% endfor %}
+</ul>
+</body>
+</html>
